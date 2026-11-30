@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пріоритети СММ по тижнях</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<style>
+:root {
+  --bg: #ffffff; --panel: #f6f6f4; --fg: #1d1d1b; --muted: #6b6a66; --line: #e4e3df;
+  --bad: #c8372d; --warn: #d79a00; --chip-bg: #ffffff;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Source Serif 4", Georgia, serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #141413; --panel: #1c1c1a; --fg: #ecebe7; --muted: #9a9892; --line: #2e2d2a; --bad: #ff6b5e; --warn: #f0b429; --chip-bg: #141413; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 14px; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 32px max(16px, env(safe-area-inset-right)) 48px max(16px, env(safe-area-inset-left)); display: flex; flex-direction: column; gap: 20px; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: 30px; margin: 0; text-wrap: balance; }
+.sub { margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; max-width: 72ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 13px; color: var(--muted); }
+select { font: inherit; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; white-space: nowrap; }
+th + th, td + td { border-left: 1px solid var(--line); }
+th { font-size: 12px; color: var(--muted); font-weight: 500; background: var(--panel); position: sticky; top: 0; }
+th.fri { color: var(--bad); }
+td.name { font-weight: 600; }
+.day { display: flex; flex-direction: column; gap: 2px; font-size: 12px; }
+.bad { color: var(--bad); font-weight: 600; }
+.empty, .msg { color: var(--muted); }
+.msg { padding: 14px; }
+.dl { display: flex; flex-wrap: wrap; gap: 3px; margin: 1px 0 5px; max-width: 18ch; }
+.chip { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; line-height: 1; padding: 3px 6px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: var(--chip-bg); white-space: nowrap; }
+.chip.none { border-color: color-mix(in srgb, var(--warn) 45%, transparent); background: color-mix(in srgb, var(--warn) 14%, transparent); color: var(--fg); }
+.chip.none::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--warn); }
+.chip b { font-weight: 600; color: var(--fg); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Пріоритети СММ по тижнях</h1>
+    <p class="sub">По кожному СММ видно, скільки задач із яким пріоритетом поставлено в кожен день тижня. Дані з таблиці Concepts в Airtable Creative Hub, дата створення задачі за київським часом. Під кожним пріоритетом — на які дати поставлено дедлайн. Червоним позначено P0, поставлені в п'ятницю та на вихідних, дні, коли один СММ поставив 2 і більше задач P0, а також усі задачі Blocker.</p>
+    <p class="sub" id="updated"></p>
+  </header>
+  <div class="controls">
+    <label for="week">Тиждень</label>
+    <select id="week"></select>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr id="head"><th>СММ</th></tr></thead>
+      <tbody id="body"><tr><td class="msg" colspan="8">Завантаження…</td></tr></tbody>
+    </table>
+  </div>
+</div>
+<script>
+(function () {
+  var DAYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'];
+  var PRI = ['P0', 'P1', 'P2', 'Blocker'];
+  var P0_DAY_LIMIT = 2;
+  var data = null;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function dateOf(iso, add) { var d = new Date(new Date(iso + 'T00:00:00Z').getTime() + add * 864e5); return pad(d.getUTCDate()) + '.' + pad(d.getUTCMonth() + 1); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  function render(week) {
+    var head = document.getElementById('head');
+    head.replaceChildren(el('th', null, 'СММ'));
+    DAYS.forEach(function (d, i) { head.appendChild(el('th', i >= 4 ? 'fri' : null, d + ' ' + dateOf(week, i))); });
+    var body = document.getElementById('body');
+    body.replaceChildren();
+    var smms = data.weeks[week] || {};
+    var names = Object.keys(smms).sort(function (a, b) { return a.localeCompare(b); });
+    if (!names.length) { var tr0 = el('tr'); var td0 = el('td', 'msg', 'За цей тиждень СММ не ставили задач із пріоритетом.'); td0.colSpan = 8; tr0.appendChild(td0); body.appendChild(tr0); return; }
+    names.forEach(function (name) {
+      var tr = el('tr');
+      tr.appendChild(el('td', 'name', name));
+      for (var day = 1; day <= 7; day++) {
+        var td = el('td'), box = el('div', 'day'), cells = smms[name][String(day)] || {};
+        PRI.forEach(function (p) {
+          var c = cells[p]; if (!c || !c.n) return;
+          var red = p === 'Blocker' || (p === 'P0' && (day >= 5 || c.n >= P0_DAY_LIMIT));
+          box.appendChild(el('span', red ? 'bad' : null, p + ': ' + c.n));
+          var dl = el('div', 'dl');
+          Object.keys(c.dl).sort(function (a, b) { return a === 'none' ? 1 : b === 'none' ? -1 : a < b ? -1 : 1; }).forEach(function (k) {
+            var none = k === 'none';
+            var chip = el('span', 'chip' + (none ? ' none' : ''), none ? 'без дедлайну' : '→ ' + k.slice(8, 10) + '.' + k.slice(5, 7));
+            if (c.dl[k] > 1) chip.appendChild(el('b', null, '×' + c.dl[k]));
+            dl.appendChild(chip);
+          });
+          box.appendChild(dl);
+        });
+        if (!box.childNodes.length) box.appendChild(el('span', 'empty', '—'));
+        td.appendChild(box); tr.appendChild(td);
+      }
+      body.appendChild(tr);
+    });
+  }
+
+  fetch('data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
+    data = d;
+    document.getElementById('updated').textContent = 'Оновлено: ' + d.updated;
+    var weeks = Object.keys(d.weeks).sort().reverse();
+    var sel = document.getElementById('week');
+    weeks.forEach(function (w) { sel.appendChild(new Option(dateOf(w, 0) + ' – ' + dateOf(w, 6), w)); });
+    sel.onchange = function () { render(sel.value); };
+    render(weeks[0]);
+  }).catch(function () {
+    var body = document.getElementById('body'); body.replaceChildren();
+    var tr = el('tr'), td = el('td', 'msg', 'Не вдалося завантажити дані.'); td.colSpan = 8; tr.appendChild(td); body.appendChild(tr);
+  });
+})();
+</script>
+</body>
+</html>
