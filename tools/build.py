@@ -3,7 +3,10 @@
 Usage: python3 tools/build.py <records_page1.json> [<records_page2.json> ...]
 Each input is the JSON returned by the Airtable MCP list_records_for_table call on
 Creative Hub / Concepts with fields: Created (fldgyyYhb0trhZnR6), Priority
-(fldXtIp7UIyooqDov), CMM 4Letters (fldwrhBHRiOAQXAsY), Deadline (fldEDua7n8Cr8WhSP).
+(fldXtIp7UIyooqDov), CMM 4Letters (fldwrhBHRiOAQXAsY), Deadline (fldEDua7n8Cr8WhSP),
+Designer 4Letters (fldyKWItAWXQWMNpR).
+Only tasks whose Designer is a motion designer (is_motion in tools/people.json, from the
+"Motion Designer?" checkbox in Team) are counted.
 Codes missing from tools/people.json are printed as UNKNOWN and skipped.
 """
 import json, sys, os, datetime as dt
@@ -24,13 +27,14 @@ for r in recs:
     t = dt.datetime.fromisoformat(c["fldgyyYhb0trhZnR6"].replace("Z", "+00:00")).astimezone(K)
     code = (linked(c.get("fldwrhBHRiOAQXAsY")) or ["—"])[0]
     pr = (c.get("fldXtIp7UIyooqDov") or {}).get("name")
-    items.append((t, code, pr, c.get("fldEDua7n8Cr8WhSP")))
+    des = linked(c.get("fldyKWItAWXQWMNpR"))
+    items.append((t, code, pr, c.get("fldEDua7n8Cr8WhSP"), des))
 if not items:
     sys.exit("no records")
 first = min(i[0] for i in items).date()
 unknown = set()
 weeks = {}
-for t, code, pr, dl in items:
+for t, code, pr, dl, des in items:
     monday = t.date() - dt.timedelta(days=t.weekday())
     if monday < first or pr not in PRI:
         continue
@@ -38,6 +42,9 @@ for t, code, pr, dl in items:
     if p is None:
         unknown.add(code); continue
     if not p["is_cmm"]:
+        continue
+    unknown.update(d for d in des if d not in people)
+    if not any(people.get(d, {}).get("is_motion") for d in des):
         continue
     cell = (weeks.setdefault(monday.isoformat(), {}).setdefault(p["name"], {})
             .setdefault(str(t.isoweekday()), {}).setdefault(pr, {"n": 0, "dl": {}}))

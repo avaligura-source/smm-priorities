@@ -1,146 +1,272 @@
 {
  "alFe": {
   "name": "Alina Fer",
-  "is_cmm": true
+  "is_cmm": true,
+  "is_motion": false
  },
  "alMk": {
   "name": "Albert Mkr",
-  "is_cmm": true
+  "is_cmm": true,
+  "is_motion": false
  },
  "alPe": {
   "name": "Alisa Per",
-  "is_cmm": true
+  "is_cmm": true,
+  "is_motion": false
  },
  "anAn": {
   "name": "Anna Ant",
-  "is_cmm": true
+  "is_cmm": true,
+  "is_motion": false
  },
  "anBu": {
   "name": "Anastasiia Bur",
-  "is_cmm": true
+  "is_cmm": true,
+  "is_motion": false
  },
  "anOs": {
   "name": "Anna Ost",
-  "is_cmm": true
+  "is_cmm": true,
+  "is_motion": false
  },
  "daKy": {
   "name": "Daryna Kyr",
-  "is_cmm": true
+  "is_cmm": true,
+  "is_motion": false
  },
  "dmDu": {
   "name": "Dmytro Dud",
-  "is_cmm": true
+  "is_cmm": true,
+  "is_motion": false
  },
  "dmSh": {
   "name": "Dmytro Sh",
-  "is_cmm": false
+  "is_cmm": false,
+  "is_motion": true
  },
  "kaDa": {
   "name": "Karina Dar",
-  "is_cmm": true
+  "is_cmm": true,
+  "is_motion": false
  },
  "liOv": {
   "name": "Lina Ovs",
-  "is_cmm": true
+  "is_cmm": true,
+  "is_motion": false
  },
  "naVo": {
   "name": "Nataliia Voi",
-  "is_cmm": true
+  "is_cmm": true,
+  "is_motion": false
  },
  "okPr": {
   "name": "Oksana Pry",
-  "is_cmm": true
+  "is_cmm": true,
+  "is_motion": false
  },
  "olDm": {
   "name": "Oleksii Dmy",
-  "is_cmm": true
+  "is_cmm": true,
+  "is_motion": false
  },
  "olLa": {
   "name": "Olha Laz",
-  "is_cmm": true
+  "is_cmm": true,
+  "is_motion": false
  },
  "olNa": {
   "name": "Oleksii Nad",
-  "is_cmm": true
+  "is_cmm": true,
+  "is_motion": false
  },
  "olVo": {
   "name": "Olha Volkova",
-  "is_cmm": true
+  "is_cmm": true,
+  "is_motion": false
  },
  "paBe": {
   "name": "Pavlo Ber",
-  "is_cmm": true
+  "is_cmm": true,
+  "is_motion": false
  },
  "poHl": {
   "name": "Polina Hlu",
-  "is_cmm": true
+  "is_cmm": true,
+  "is_motion": false
  },
  "teSh": {
   "name": "Tetiana Shk",
-  "is_cmm": true
+  "is_cmm": true,
+  "is_motion": false
  },
  "viCh": {
   "name": "Victoria Ch",
-  "is_cmm": true
+  "is_cmm": true,
+  "is_motion": false
  },
  "viZl": {
   "name": "Viktoriia Zle",
-  "is_cmm": true
+  "is_cmm": true,
+  "is_motion": false
  },
  "yuPi": {
   "name": "Yuliia Pid",
-  "is_cmm": true
+  "is_cmm": true,
+  "is_motion": false
  },
  "—": {
   "name": "Без СММ",
-  "is_cmm": false
+  "is_cmm": false,
+  "is_motion": false
  },
  "ihMa": {
   "name": "Ihor Mal",
-  "is_cmm": true
+  "is_cmm": true,
+  "is_motion": false
  },
  "viRo": {
   "name": "Viacheslav Rod",
-  "is_cmm": true
+  "is_cmm": true,
+  "is_motion": false
  },
  "auLo": {
   "name": "Автолокалізація (бот)",
-  "is_cmm": false
+  "is_cmm": false,
+  "is_motion": false
  },
  "veLa": {
   "name": "Veronika Laz",
-  "is_cmm": true
+  "is_cmm": true,
+  "is_motion": false
  },
  "kaSh": {
   "name": "Kateryna She",
-  "is_cmm": false
+  "is_cmm": false,
+  "is_motion": true
  },
  "kaLi": {
   "name": "Kateryna Li",
-  "is_cmm": false
+  "is_cmm": false,
+  "is_motion": false
  },
  "liHu": {
   "name": "Yelyzaveta Hul",
-  "is_cmm": false
+  "is_cmm": false,
+  "is_motion": true
  },
  "taKo": {
   "name": "Taras Kol",
-  "is_cmm": false
+  "is_cmm": false,
+  "is_motion": true
  },
  "svOs": {
   "name": "Svitlana Ost",
-  "is_cmm": true
+  "is_cmm": true,
+  "is_motion": false
  },
  "auDe": {
   "name": "Automation Designer",
-  "is_cmm": false
+  "is_cmm": false,
+  "is_motion": false
  },
  "ilAv": {
   "name": "Illia Avk",
-  "is_cmm": false
+  "is_cmm": false,
+  "is_motion": false
  },
  "yuTo": {
   "name": "Yuliia Tol",
-  "is_cmm": false
+  "is_cmm": false,
+  "is_motion": true
+ },
+ "maTr": {
+  "name": "Mariana Tro",
+  "is_cmm": false,
+  "is_motion": true
+ },
+ "saFo": {
+  "name": "Oleksandr For",
+  "is_cmm": false,
+  "is_motion": true
+ },
+ "naMa": {
+  "name": "Nataliia Mak",
+  "is_cmm": false,
+  "is_motion": true
+ },
+ "yaPa": {
+  "name": "Yana Pat",
+  "is_cmm": false,
+  "is_motion": true
+ },
+ "maZh": {
+  "name": "Maryna Zhy",
+  "is_cmm": false,
+  "is_motion": true
+ },
+ "daMo": {
+  "name": "Daniil Mor",
+  "is_cmm": false,
+  "is_motion": true
+ },
+ "vaBl": {
+  "name": "Vadym Bla",
+  "is_cmm": false,
+  "is_motion": true
+ },
+ "anVa": {
+  "name": "Anton Val",
+  "is_cmm": false,
+  "is_motion": true
+ },
+ "olSt": {
+  "name": "Olena Str",
+  "is_cmm": false,
+  "is_motion": true
+ },
+ "taBu": {
+  "name": "Taras Bud",
+  "is_cmm": false,
+  "is_motion": true
+ },
+ "anZa": {
+  "name": "Anastasiia Zad",
+  "is_cmm": false,
+  "is_motion": true
+ },
+ "yuSt": {
+  "name": "Yuliia Ste",
+  "is_cmm": false,
+  "is_motion": true
+ },
+ "kaMa": {
+  "name": "Kateryna Mas",
+  "is_cmm": false,
+  "is_motion": true
+ },
+ "alHo": {
+  "name": "Alla Hor",
+  "is_cmm": false,
+  "is_motion": true
+ },
+ "arYa": {
+  "name": "Artem Yak",
+  "is_cmm": false,
+  "is_motion": false
+ },
+ "viDe": {
+  "name": "Vitalii Dem",
+  "is_cmm": false,
+  "is_motion": false
+ },
+ "voRi": {
+  "name": "Volodymyr Rie",
+  "is_cmm": false,
+  "is_motion": false
+ },
+ "yeIv": {
+  "name": "Yelyzaveta Iva",
+  "is_cmm": false,
+  "is_motion": false
  }
 }
