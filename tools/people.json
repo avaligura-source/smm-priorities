@@ -1,0 +1,146 @@
+{
+ "alFe": {
+  "name": "Alina Fer",
+  "is_cmm": true
+ },
+ "alMk": {
+  "name": "Albert Mkr",
+  "is_cmm": true
+ },
+ "alPe": {
+  "name": "Alisa Per",
+  "is_cmm": true
+ },
+ "anAn": {
+  "name": "Anna Ant",
+  "is_cmm": true
+ },
+ "anBu": {
+  "name": "Anastasiia Bur",
+  "is_cmm": true
+ },
+ "anOs": {
+  "name": "Anna Ost",
+  "is_cmm": true
+ },
+ "daKy": {
+  "name": "Daryna Kyr",
+  "is_cmm": true
+ },
+ "dmDu": {
+  "name": "Dmytro Dud",
+  "is_cmm": true
+ },
+ "dmSh": {
+  "name": "Dmytro Sh",
+  "is_cmm": false
+ },
+ "kaDa": {
+  "name": "Karina Dar",
+  "is_cmm": true
+ },
+ "liOv": {
+  "name": "Lina Ovs",
+  "is_cmm": true
+ },
+ "naVo": {
+  "name": "Nataliia Voi",
+  "is_cmm": true
+ },
+ "okPr": {
+  "name": "Oksana Pry",
+  "is_cmm": true
+ },
+ "olDm": {
+  "name": "Oleksii Dmy",
+  "is_cmm": true
+ },
+ "olLa": {
+  "name": "Olha Laz",
+  "is_cmm": true
+ },
+ "olNa": {
+  "name": "Oleksii Nad",
+  "is_cmm": true
+ },
+ "olVo": {
+  "name": "Olha Volkova",
+  "is_cmm": true
+ },
+ "paBe": {
+  "name": "Pavlo Ber",
+  "is_cmm": true
+ },
+ "poHl": {
+  "name": "Polina Hlu",
+  "is_cmm": true
+ },
+ "teSh": {
+  "name": "Tetiana Shk",
+  "is_cmm": true
+ },
+ "viCh": {
+  "name": "Victoria Ch",
+  "is_cmm": true
+ },
+ "viZl": {
+  "name": "Viktoriia Zle",
+  "is_cmm": true
+ },
+ "yuPi": {
+  "name": "Yuliia Pid",
+  "is_cmm": true
+ },
+ "—": {
+  "name": "Без СММ",
+  "is_cmm": false
+ },
+ "ihMa": {
+  "name": "Ihor Mal",
+  "is_cmm": true
+ },
+ "viRo": {
+  "name": "Viacheslav Rod",
+  "is_cmm": true
+ },
+ "auLo": {
+  "name": "Автолокалізація (бот)",
+  "is_cmm": false
+ },
+ "veLa": {
+  "name": "Veronika Laz",
+  "is_cmm": true
+ },
+ "kaSh": {
+  "name": "Kateryna She",
+  "is_cmm": false
+ },
+ "kaLi": {
+  "name": "Kateryna Li",
+  "is_cmm": false
+ },
+ "liHu": {
+  "name": "Yelyzaveta Hul",
+  "is_cmm": false
+ },
+ "taKo": {
+  "name": "Taras Kol",
+  "is_cmm": false
+ },
+ "svOs": {
+  "name": "Svitlana Ost",
+  "is_cmm": true
+ },
+ "auDe": {
+  "name": "Automation Designer",
+  "is_cmm": false
+ },
+ "ilAv": {
+  "name": "Illia Avk",
+  "is_cmm": false
+ },
+ "yuTo": {
+  "name": "Yuliia Tol",
+  "is_cmm": false
+ }
+}
